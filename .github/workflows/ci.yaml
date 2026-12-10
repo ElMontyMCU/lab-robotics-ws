@@ -6,8 +6,8 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-24.04
-    container: ros:jazzy-ros-base
+    runs-on: ubuntu-26.04
+    container: ros:lyrical-ros-base
     defaults:
       run:
         shell: bash # en contenedores el shell por defecto es sh
@@ -20,18 +20,20 @@ jobs:
           rosdep install --from-paths src --ignore-src -y
       - name: Compilar
         run: |
-          source /opt/ros/jazzy/setup.bash
+          source /opt/ros/lyrical/setup.bash
           colcon build --symlink-install
       - name: Tests
         run: |
-          source /opt/ros/jazzy/setup.bash
+          source /opt/ros/lyrical/setup.bash
           colcon test
           colcon test-result --verbose
 
   pre-commit:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version:
+          python-version: "3.12"
+      - run: pip install pre-commit
+      - run: pre-commit run --all-files
